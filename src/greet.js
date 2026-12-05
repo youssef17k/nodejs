@@ -4,7 +4,7 @@ function greet(name) {
     return 'Hello GitHub Actions!'
   }
 
-  return `Hello ${name}!` 
+  return `Hello ${name.trim()}!`
 }
 
 module.exports = { greet }
