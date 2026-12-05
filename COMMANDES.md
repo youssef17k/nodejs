@@ -155,3 +155,26 @@ Le jeton confidentiel n'est pas enregistré dans le code source.
 | *git checkout main* | Revenir sur main. |
 | *git pull origin main* | Récupérer les modifications après la fusion. |
 | *git status* | Vérifier que le dépôt local est synchronisé. |
+
+## TP05 — Commandes et rôles : Déploiement continu
+
+| Commande | Rôle |
+|---|---|
+| *git checkout main* | Revenir sur la branche principale. |
+| *git pull origin main* | Récupérer les dernières modifications depuis GitHub. |
+| *git status* | Vérifier l'état du dépôt local. |
+| *git add .github/workflows/docker.yml* | Préparer la modification du workflow. |
+| *git commit -m "ci: add deploy job"* | Enregistrer l'ajout du job deploy. |
+| *git push* | Déclencher le pipeline GitHub Actions. |
+| *curl -fsS -X POST "$RENDER_DEPLOY_HOOK_URL"* | Déclencher un déploiement Render. Le secret est fourni par GitHub Actions et sa valeur ne doit jamais apparaître dans le dépôt. |
+| *curl -fsS "$APP_URL/health"* | Vérifier la disponibilité de l'application. |
+| *npm test* | Exécuter les tests avant publication. |
+| *git add src/greet.js* | Préparer la modification de la fonction greet. |
+| *git commit -m "test: break greet"* | Enregistrer l'erreur volontaire. |
+| *git commit -m "fix"* | Enregistrer la correction. |
+| *git checkout -b feature/hello-render* | Créer une branche pour le nouveau message. |
+| *git add src/greet.js tests/unit/greet.test.js tests/integration/app.test.js* | Préparer le code et les tests modifiés. |
+| *git commit -m "feat: hello render"* | Enregistrer les modifications de la fonctionnalité. |
+| *git push -u origin feature/hello-render* | Publier la nouvelle branche sur GitHub. |
+| *git checkout main* | Revenir sur main après la fusion. |
+| *git pull origin main* | Synchroniser la branche principale après le merge. |
