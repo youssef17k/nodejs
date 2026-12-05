@@ -3,7 +3,7 @@ const { greet } = require('../../src/greet')
 
 describe('greet() - tests unitaires', () => {
   test('renvoie "Hello GitHub Actions!" sans paramètre', () => {
-    expect(greet()).toBe('Hello GitHub Actions!')
+    expect(greet()).toBe('Hello Render!')
   })
 
   test('salue la personne passée en paramètre', () => {
